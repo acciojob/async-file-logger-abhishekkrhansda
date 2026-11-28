@@ -8,4 +8,15 @@ const fileNames = [
 ];
 
 // do not change the code above
-// add your code here
+// add your code hereAsync File Logger
+
+async function readFiles (){
+
+	for(let i=0;i<fileNames.length;i++){
+
+		let response = await fetch(fileNames[i]);
+		let data = await response.text();
+
+		console.log(`file ${i+1} : ${data}`)
+	}
+}
